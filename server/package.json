@@ -1,0 +1,1 @@
+{"dependencies":{"cors":"^2.8.5","express":"^4.21.2"},"name":"applytrack-server","private":true,"scripts":{"dev":"node --watch src/index.js","start":"node src/index.js","test":"node --test"},"type":"module","version":"0.1.0"}
