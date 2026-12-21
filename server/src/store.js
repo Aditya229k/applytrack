@@ -6,9 +6,9 @@ export const STATUSES = ['saved', 'applied', 'screening', 'interview', 'offer', 
 
 let nextId = 4;
 const applications = [
-  { id: 1, company: 'Example Product Co', role: 'Software Engineer', location: 'Noida (Hybrid)', status: 'applied', appliedOn: '2026-12-20', link: '', notes: 'Seed data — replace with real applications.' },
-  { id: 2, company: 'Example Shopify Agency', role: 'Shopify Developer', location: 'Remote', status: 'saved', appliedOn: '', link: '', notes: 'Customise Dawn theme portfolio first.' },
-  { id: 3, company: 'Example Services Ltd', role: 'React Developer', location: 'Noida (Hybrid)', status: 'interview', appliedOn: '2026-12-18', link: '', notes: 'Prepare React + JavaScript fundamentals.' },
+  { id: 1, company: 'Example Product Co', role: 'Software Engineer', location: 'Noida (Hybrid)', status: 'applied', appliedOn: '2026-12-20', followUpOn: '2026-12-27', link: '', notes: 'Seed data — replace with real applications.' },
+  { id: 2, company: 'Example Shopify Agency', role: 'Shopify Developer', location: 'Remote', status: 'saved', appliedOn: '', followUpOn: '', link: '', notes: 'Customise Dawn theme portfolio first.' },
+  { id: 3, company: 'Example Services Ltd', role: 'React Developer', location: 'Noida (Hybrid)', status: 'interview', appliedOn: '2026-12-18', followUpOn: '2026-12-21', link: '', notes: 'Prepare React + JavaScript fundamentals.' },
 ];
 
 export function validateApplication(input, { partial = false } = {}) {
@@ -21,6 +21,9 @@ export function validateApplication(input, { partial = false } = {}) {
   }
   if (input.status !== undefined && !STATUSES.includes(input.status)) {
     errors.push(`status must be one of: ${STATUSES.join(', ')}`);
+  }
+  if (input.followUpOn && !/^\d{4}-\d{2}-\d{2}$/.test(input.followUpOn)) {
+    errors.push('followUpOn must be a YYYY-MM-DD date');
   }
   return errors;
 }
@@ -42,6 +45,7 @@ export function createApplication(input) {
     location: String(input.location || '').trim(),
     status: input.status || 'saved',
     appliedOn: input.appliedOn || '',
+    followUpOn: input.followUpOn || '',
     link: String(input.link || '').trim(),
     notes: String(input.notes || '').trim(),
   };
@@ -52,7 +56,7 @@ export function createApplication(input) {
 export function updateApplication(id, patch) {
   const app = applications.find((a) => a.id === id);
   if (!app) return null;
-  for (const key of ['company', 'role', 'location', 'status', 'appliedOn', 'link', 'notes']) {
+  for (const key of ['company', 'role', 'location', 'status', 'appliedOn', 'followUpOn', 'link', 'notes']) {
     if (patch[key] !== undefined) app[key] = patch[key];
   }
   return app;
@@ -65,7 +69,17 @@ export function deleteApplication(id) {
   return true;
 }
 
-export function getStats() {
+const ACTIVE_STATUSES = ['applied', 'screening', 'interview'];
+
+export function isFollowUpDue(application, today = new Date().toISOString().slice(0, 10)) {
+  return Boolean(
+    application.followUpOn &&
+    ACTIVE_STATUSES.includes(application.status) &&
+    application.followUpOn <= today,
+  );
+}
+
+export function getStats(today) {
   const byStatus = Object.fromEntries(STATUSES.map((s) => [s, 0]));
   for (const a of applications) byStatus[a.status] += 1;
   const responded = byStatus.screening + byStatus.interview + byStatus.offer;
@@ -75,5 +89,6 @@ export function getStats() {
     byStatus,
     interviews: byStatus.interview,
     responseRate: sent === 0 ? 0 : Math.round((responded / sent) * 100),
+    dueFollowUps: applications.filter((a) => isFollowUpDue(a, today)).length,
   };
 }

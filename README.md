@@ -17,6 +17,7 @@ description, showing matched and missing skills before applying.
 - Application pipeline: Saved → Applied → Screening → Interview → Offer / Rejected
 - Create, update status, delete, search and filter applications
 - Dashboard stats: total applications, active pipeline, interviews, response rate
+- Follow-up dates per application, with a "follow-ups due" count so no application goes stale
 - Resume match analyzer: paste a job description + resume text and get a
   match score with matched/missing skills
 - REST API with input validation and unit tests
@@ -59,7 +60,7 @@ npm run build        # production client build
 - [ ] PostgreSQL + Prisma persistence
 - [ ] Authentication (email/password, JWT)
 - [ ] Kanban drag-and-drop board
-- [ ] Follow-up reminders and deadline notifications
+- [x] Follow-up dates with due count (reminders/notifications still planned)
 - [ ] Resume PDF upload and parsing
 - [ ] Deploy: client on Vercel, API + database on Render/Railway
 - [ ] Screenshots and live demo link in this README

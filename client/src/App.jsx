@@ -17,7 +17,7 @@ export default function App() {
   const [stats, setStats] = useState(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
-  const [form, setForm] = useState({ company: '', role: '', location: '', status: 'applied' });
+  const [form, setForm] = useState({ company: '', role: '', location: '', status: 'applied', followUpOn: '' });
   const [jd, setJd] = useState('');
   const [resume, setResume] = useState('');
   const [match, setMatch] = useState(null);
@@ -41,7 +41,7 @@ export default function App() {
     e.preventDefault();
     try {
       await api('/api/applications', { method: 'POST', body: JSON.stringify(form) });
-      setForm({ company: '', role: '', location: '', status: 'applied' });
+      setForm({ company: '', role: '', location: '', status: 'applied', followUpOn: '' });
       await refresh();
     } catch (err) { setError(err.message); }
   }
@@ -81,6 +81,7 @@ export default function App() {
           <div><strong>{stats.interviews}</strong><span>Interviews</span></div>
           <div><strong>{stats.responseRate}%</strong><span>Response rate</span></div>
           <div><strong>{stats.byStatus.offer}</strong><span>Offers</span></div>
+          <div><strong>{stats.dueFollowUps ?? 0}</strong><span>Follow-ups due</span></div>
         </section>
       )}
 
@@ -93,6 +94,7 @@ export default function App() {
           <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
             {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
+          <input type="date" aria-label="Follow-up date" value={form.followUpOn} onChange={(e) => setForm({ ...form, followUpOn: e.target.value })} />
           <button type="submit">Add</button>
         </form>
       </section>
@@ -112,6 +114,7 @@ export default function App() {
               <div>
                 <strong>{a.role}</strong> · {a.company}
                 <small>{a.location}{a.notes ? ` — ${a.notes}` : ''}</small>
+                {a.followUpOn && <small>Follow up: {a.followUpOn}{a.followUpOn <= new Date().toISOString().slice(0, 10) && ['applied','screening','interview'].includes(a.status) ? ' · due now' : ''}</small>}
               </div>
               <select value={a.status} onChange={(e) => changeStatus(a.id, e.target.value)}>
                 {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}

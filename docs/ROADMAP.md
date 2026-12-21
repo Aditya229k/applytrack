@@ -18,7 +18,8 @@ One meaningful commit per day. Each item below is sized for one sitting
 
 ## Week 3 — product polish
 - [ ] Kanban board with drag-and-drop status changes
-- [ ] Follow-up date reminders
+- [x] Follow-up dates + due count in stats (Day 2)
+- [ ] Follow-up reminders/notifications
 - [ ] Charts: applications per week, funnel conversion
 - [ ] Empty states, loading states, error toasts
 
