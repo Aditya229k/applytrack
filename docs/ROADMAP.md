@@ -7,7 +7,8 @@ One meaningful commit per day. Each item below is sized for one sitting
 - [x] Repo scaffold: React client, Express API, CI, README
 - [x] Applications CRUD + search/filter + stats
 - [x] Resume match scoring with unit tests
-- [ ] Deploy API + client, add live demo link and screenshots
+- [x] Deploy-ready (Day 3): API serves built client, `render.yaml` blueprint, production `npm start`
+- [ ] First deploy on Render, add live demo link and screenshots
 - [ ] PostgreSQL schema design doc
 
 ## Week 2 — persistence and auth

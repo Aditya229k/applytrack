@@ -1,0 +1,14 @@
+# Render Blueprint: one free web service serves both the API and the
+# built React client, so the live demo is a single URL.
+# Deploy: Render dashboard -> New -> Blueprint -> connect this repo.
+services:
+  - type: web
+    name: applytrack
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
